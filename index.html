@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galería de Perros 🐶</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>  <header>
+    <h1>Galería de Perros 🐾</h1>
+    
+    <!-- Botones de cambio de tema -->
+    <div class="theme-selector">
+      <button id="lightTheme" class="theme-btn active" data-theme="light">
+        ☀️
+      </button>
+      <button id="darkTheme" class="theme-btn" data-theme="dark">
+        🌙
+      </button>
+      <button id="customTheme" class="theme-btn" data-theme="custom">
+        🦸
+      </button>
+    </div>
+    
+    <div class="filters">
+      <div class="search-container">
+        <input type="text" id="breedSearch" placeholder="Escribe el nombre de la raza y presiona Enter..." autocomplete="off">
+        <div id="breedSuggestions" class="suggestions-dropdown hidden"></div>
+        <div id="loader" class="loader hidden"></div>
+      </div>
+      <select id="subBreedSelect" disabled>
+        <option value="">Subraza (si aplica)</option>
+      </select>
+      <select id="imageCount">
+        <option value="6">6 imágenes</option>
+        <option value="12" selected>12 imágenes</option>
+        <option value="24">24 imágenes</option>
+      </select>
+      <button id="showHistory" class="history-btn">📋 Ver Historial</button>
+    </div>
+  </header>
+
+  <!-- Modal de Historial -->
+  <div id="historyModal" class="modal hidden">
+    <div class="modal-content history-content">
+      <span id="closeHistoryModal" class="close-modal">&times;</span>
+      <h2>Historial de Búsquedas</h2>
+      <div id="searchHistory" class="search-history"></div>
+    </div>
+  </div>
+  <main>
+    <div id="statusMessage" class="status-message hidden"></div>
+    <div id="gallery" class="gallery"></div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeModal">&times;</span>
+      <img id="modalImg" src="" alt="Perro" />
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
